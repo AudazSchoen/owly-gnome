@@ -24,4 +24,4 @@ GNOME Shell 50 extension (GJS, ESM) that puts a UI on [owly](https://github.com/
 ## Gotchas
 
 - On the dev machine's Intel card, owly runs in **exclusive mode: Wi-Fi drops while the radio is up**. Anything that triggers `browse`, `send` or receive cuts the network, including Claude Code's own connection. Don't run `owly radio up` from a session over Wi-Fi. The UI never brings the radio up on its own: no search when the menu opens, and receiving auto-offs after `auto-off-minutes`.
-- The firewall must allow TCP 8771 on `awdl0` for receiving (owly README, known issues).
+- Receiving needs TCP 8771 open on `awdl0`. Fedora Workstation needs no setup for this: `awdl0` has no zone, so it falls under the default `FedoraWorkstation` zone, which already allows 1025–65535 TCP and UDP. Only a stricter default zone (e.g. `public`) or another distro's firewall (e.g. `ufw`) needs the port opened (owly README, known issues).
