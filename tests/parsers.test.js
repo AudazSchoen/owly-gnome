@@ -35,6 +35,9 @@ function eq(actual, expected, what) {
     // owly 0.4.3 on no answer: eprintln!("\ntimed out") after the prompt, then usually withdrawn.
     eq(p.feed('x accept? [y/N] \ntimed out\nthe request was withdrawn\n').map(e => e.type),
         ['prompt', 'timed-out', 'withdrawn'], 'prompt timed out');
+    // Cancelled mid-transfer, after Accept: eprintln!("transfer failed: {reason}").
+    eq(p.feed('transfer failed: truncated body\n'), [{type: 'failed', text: 'transfer failed: truncated body'}],
+        'transfer failed');
 }
 
 // Five files, as owly's source prints them: the sender line survives the context cap.

@@ -261,6 +261,9 @@ export class OwlyService extends EventEmitter {
                     ended = true;
                 } else if (ev.type === 'received') {
                     this.emit('received', ev.text);
+                } else if (ev.type === 'failed') {
+                    this.emit('error', 'AirDrop transfer failed',
+                        'The sender cancelled, or the connection was lost. Nothing was saved.');
                 }
                 if (ev.text) {
                     tail.push(ev.text);

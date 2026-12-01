@@ -1,13 +1,15 @@
 // Pure parsers for owly's CLI output. No Shell imports, so tests run under plain `gjs -m`.
 //
 // Checked against real owly 0.4.3 output in tests/fixtures/ (tools/capture.sh).
-// The "withdrawn" and "timed out" lines come from owly's source (crates/owly-cli/src/airdrop.rs),
-// not a capture. owly answers the prompt or waits 15 s before printing anything else.
+// The "withdrawn", "timed out" and "transfer failed" lines come from owly's source
+// (crates/owly-cli/src/airdrop.rs), not a capture. owly answers the prompt or waits 15 s
+// before printing anything else.
 
 const PROMPT_END_RE = /accept\?\s*\[y\/N\]\s*$/i;
 const PROMPT_MID_RE = /accept\?\s*\[y\/N\]\s*/i;
 const WITHDRAWN_RE = /request was withdrawn/i;
 const TIMED_OUT_RE = /^timed out$/; // no answer within 15 s: owly dropped the request
+const FAILED_RE = /^transfer failed: /; // after Accept: cut off or reset; owly deletes the partial files
 const RECEIVED_RE = /^\//; // owly prints each saved file's absolute path
 const REQUEST_START_RE = /wants to send:?$/; // `"<name>" ("<model>") wants to send:`
 const CONTEXT_LINES = 4;
@@ -42,6 +44,8 @@ export class ReceiveParser {
                 events.push({type: 'withdrawn', text: line});
             else if (TIMED_OUT_RE.test(line))
                 events.push({type: 'timed-out', text: line});
+            else if (FAILED_RE.test(line))
+                events.push({type: 'failed', text: line});
             else if (RECEIVED_RE.test(line))
                 events.push({type: 'received', text: line});
             else
