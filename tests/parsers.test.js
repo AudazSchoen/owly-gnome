@@ -42,6 +42,8 @@ function eq(actual, expected, what) {
     eq(parseBrowse(real), ['Jane’s iPhone'], 'browse fixture');
     eq(parseBrowse(`${real}${real}trying AWDL peer 02:00:00:00:00:01\n`), ['Jane’s iPhone'], 'browse deduped, noise dropped');
 }
+eq(parseBrowse('02:00:00:00:00:01 "Jane’s iPhone" ([fe80::1%20]:8770)\n'),
+    ['Jane’s iPhone'], 'browse line keyed by AWDL address');
 eq(parseBrowse(''), [], 'browse empty');
 
 // A 3-byte ’ split across chunks decodes once, intact.
