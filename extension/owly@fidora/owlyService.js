@@ -2,6 +2,7 @@
 //   'changed'                      radio/receive state changed (read the getters)
 //   'request'  (id, text)          an incoming AirDrop request waits for respond(id, accept)
 //   'request-gone' (id)            that request was withdrawn or answered elsewhere
+//   'withdrawn'                    the sender cancelled, or a request went unanswered
 //   'received' (text)              a transfer finished
 //   'error'    (title, body)
 import Gio from 'gi://Gio';
@@ -242,15 +243,22 @@ export class OwlyService extends EventEmitter {
         this._receive = proc;
         const parser = new ReceiveParser();
         const tail = [];
+        let ended = false; // the current request already got its "cancelled" notice
 
         readChunks(proc.get_stdout_pipe(), this._cancellable, text => {
             for (const ev of parser.feed(text)) {
                 if (ev.type === 'prompt') {
                     this._dropPending();
                     this._pending = ++this._requestId;
+                    ended = false;
                     this.emit('request', this._pending, ev.text);
                 } else if (ev.type === 'withdrawn' || ev.type === 'timed-out') {
+                    // owly prints either or both: its CLI's 15 s timeout races the library's
+                    // own, and when the CLI's wins the withdrawal is never printed.
                     this._dropPending(); // so a late Accept can't answer the next request
+                    if (!ended)
+                        this.emit('withdrawn');
+                    ended = true;
                 } else if (ev.type === 'received') {
                     this.emit('received', ev.text);
                 }
