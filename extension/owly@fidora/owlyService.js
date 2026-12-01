@@ -326,6 +326,7 @@ export class OwlyService extends EventEmitter {
         }
     }
 
+    // Resolves to false when the receiver declined, true when it took the files.
     async send(receiver, paths) {
         const user = `send:${++this._sendSeq}`;
         this._acquireRadio(user);
@@ -333,8 +334,12 @@ export class OwlyService extends EventEmitter {
             await this._whenRadioReady();
             const out = await run([OWLY, 'send', '--to', receiver, ...this._nameArgs(), '--', ...paths],
                 this._cancellable);
+            // owly ends with "delivered" or "declined"; a decline isn't an error to show raw
+            if (/\bdeclined\b/i.test(`${out.stdout}\n${out.stderr}`))
+                return false;
             if (!out.ok)
                 throw new Error(lastLines(out.stderr || out.stdout) || 'owly send failed');
+            return true;
         } finally {
             this._releaseRadio(user);
         }

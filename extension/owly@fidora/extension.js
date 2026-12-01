@@ -108,9 +108,12 @@ export default class OwlyExtension extends Extension {
         const what = paths.length === 1 ? GLib.path_get_basename(paths[0]) : `${paths.length} files`;
         const progress = this._notify('Sending via AirDrop', `${what} to ${receiver}…`);
         try {
-            await this._service.send(receiver, paths);
+            const delivered = await this._service.send(receiver, paths);
             progress.destroy();
-            this._notify('Sent via AirDrop', `${what} to ${receiver}`);
+            if (delivered)
+                this._notify('Sent via AirDrop', `${what} to ${receiver}`);
+            else
+                this._notify('AirDrop declined', `${receiver} declined ${what}`);
         } catch (e) {
             progress.destroy();
             this._notify(`Could not send to ${receiver}`, e.message);
