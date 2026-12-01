@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.owly" path="/org/gnome/shell/extensions/owly/">
+    <key name="download-dir" type="s">
+      <default>''</default>
+      <summary>Where received files go</summary>
+      <description>Empty means the XDG Downloads folder.</description>
+    </key>
+    <key name="device-name" type="s">
+      <default>''</default>
+      <summary>The name nearby devices see</summary>
+      <description>Empty means the host name.</description>
+    </key>
+    <key name="auto-off-minutes" type="i">
+      <range min="0" max="240"/>
+      <default>10</default>
+      <summary>Stop receiving after this many minutes</summary>
+      <description>0 keeps receiving until turned off.</description>
+    </key>
+  </schema>
+</schemalist>

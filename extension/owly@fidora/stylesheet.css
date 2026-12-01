@@ -1,0 +1,5 @@
+.owly-picker-dialog { min-width: 22em; }
+.owly-picker-title { font-weight: bold; font-size: 1.15em; padding-bottom: 0.5em; }
+.owly-picker-status { padding-bottom: 0.75em; }
+.owly-picker-list { spacing: 6px; }
+.owly-picker-device { padding: 8px 12px; }
