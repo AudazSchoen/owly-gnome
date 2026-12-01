@@ -1,4 +1,4 @@
-extension/owly@fidora/schemas/gschemas.compiled
+extension/*/schemas/gschemas.compiled
 *.shell-extension.zip
 tests/fixtures/*.typescript
 __pycache__/

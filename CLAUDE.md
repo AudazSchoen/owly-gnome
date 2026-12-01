@@ -7,11 +7,11 @@ GNOME Shell 50 extension (GJS, ESM) that puts a UI on [owly](https://github.com/
 ## Commands
 
 - `make test`: parser tests (`gjs -m tests/parsers.test.js`) and a schema check. There's no test runner, so to run one case, edit or copy the test file.
-- `make install`: compile the schemas and copy `extension/owly@fidora` to `~/.local/share/gnome-shell/extensions/`. On Wayland the real shell only picks up code changes after logging out and back in.
+- `make install`: compile the schemas and copy `extension/owly-gnome@audazschoen.github.io` to `~/.local/share/gnome-shell/extensions/`. On Wayland the real shell only picks up code changes after logging out and back in.
 - `make install-nautilus`: install `nautilus/owly-send.py` (needs `nautilus-python`).
 - `make pack`: build the zip for extensions.gnome.org. New `.js` files must be added to its `--extra-source` list.
 - `make logs`: follow gnome-shell's journal for JS errors.
-- Load test without logging out: run a headless nested shell on a private bus with `GSETTINGS_BACKEND=memory`, then call `org.gnome.Shell.Extensions.EnableExtension owly@fidora` / `GetExtensionInfo` over `gdbus`. `gnome-shell --headless --wayland --no-x11 --virtual-monitor 1280x800` under `dbus-run-session`.
+- Load test without logging out: run a headless nested shell on a private bus with `GSETTINGS_BACKEND=memory`, then call `org.gnome.Shell.Extensions.EnableExtension owly-gnome@audazschoen.github.io` / `GetExtensionInfo` over `gdbus`. `gnome-shell --headless --wayland --no-x11 --virtual-monitor 1280x800` under `dbus-run-session`.
 
 ## Architecture
 
@@ -19,7 +19,7 @@ GNOME Shell 50 extension (GJS, ESM) that puts a UI on [owly](https://github.com/
 - `owlyService.js` is the only place that spawns `owly`. The radio process is reference-counted by "users" (`receive`, `browse`, `send:N`), and the last release sends SIGINT. `browse()`/`send()` wait for `radioReady` (derived from owlyd's properties) before running. `owly receive` runs with stdin piped. Its prompt (`… accept? [y/N] `) has no newline, so stdout is read in raw chunks.
 - `parsers.js` holds pure functions with no Shell imports, so `gjs -m` can test them. Browse and receive output are checked against real owly 0.4.3 captures in `tests/fixtures/` (`tools/capture.sh`, needs an iPhone and `owly radio up` running). The withdrawn, `timed out` and `transfer failed:` lines come from owly's source (`crates/owly-cli/src/airdrop.rs` at tag `v0.4.3`). They work in practice but have no capture. When output is unclear, read owly's source at the installed version's tag rather than guessing from `strings`.
 - GJS's `TextDecoder` has no `{stream: true}`. It throws, so `ChunkDecoder` in `parsers.js` decodes the piped output instead.
-- `extension.js` wires the service to the UI: notifications (Accept/Decline for incoming requests, where dismissing means decline), the zenity file picker, and `DevicePickerDialog` for files that come in over the session D-Bus `org.fidora.OwlyUI.SendFiles(as)`, which the Nautilus plugin calls.
+- `extension.js` wires the service to the UI: notifications (Accept/Decline for incoming requests, where dismissing means decline), the zenity file picker, and `DevicePickerDialog` for files that come in over the session D-Bus `io.github.audazschoen.OwlyGnome.SendFiles(as)`, which the Nautilus plugin calls.
 - `disable()` must stop every child process (this gives Wi-Fi back) and unexport the D-Bus name.
 
 ## Gotchas

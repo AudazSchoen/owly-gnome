@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Records what owly prints, so the parsers in extension/owly@fidora/parsers.js can be checked
+# Records what owly prints, so the parsers in extension/owly-gnome@audazschoen.github.io/parsers.js can be checked
 # against real output. Run `owly radio up` in another terminal first (Wi-Fi may drop).
 # Set your iPhone's AirDrop to "Everyone for 10 minutes".
 set -euo pipefail

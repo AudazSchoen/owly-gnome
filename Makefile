@@ -1,4 +1,4 @@
-UUID := owly@fidora
+UUID := owly-gnome@audazschoen.github.io
 SRC := extension/$(UUID)
 DEST := $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 NAUTILUS_DEST := $(HOME)/.local/share/nautilus-python/extensions

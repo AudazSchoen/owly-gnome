@@ -17,7 +17,7 @@ class OwlySendMenu(GObject.GObject, Nautilus.MenuProvider):
         uris = [f.get_uri() for f in files]
         try:
             Gio.bus_get_sync(Gio.BusType.SESSION).call_sync(
-                "org.fidora.OwlyUI", "/org/fidora/OwlyUI", "org.fidora.OwlyUI", "SendFiles",
+                "io.github.audazschoen.OwlyGnome", "/io/github/audazschoen/OwlyGnome", "io.github.audazschoen.OwlyGnome", "SendFiles",
                 GLib.Variant("(as)", (uris,)), None, Gio.DBusCallFlags.NONE, 5000, None)
         except GLib.Error as e:
             print(f"owly-send: is the Owly AirDrop extension enabled? {e.message}")

@@ -19,7 +19,7 @@ AirDrop for GNOME: a GNOME Shell extension that puts a UI on [owly](https://gith
 ```sh
 make install                       # copy the extension to ~/.local/share/gnome-shell/extensions
 # log out and back in (Wayland only loads new extensions at login), then:
-gnome-extensions enable owly@fidora
+gnome-extensions enable owly-gnome@audazschoen.github.io
 
 sudo dnf install nautilus-python   # optional, for the Files menu entry
 make install-nautilus
@@ -43,7 +43,7 @@ make logs     # follow gnome-shell's journal for errors
 make pack     # build the zip for extensions.gnome.org
 ```
 
-`extension/owly@fidora/parsers.js` turns owly's terminal output into events. It's checked against real captures in `tests/fixtures/`. To record new ones, run `owly radio up` and then `tools/capture.sh`. See `CLAUDE.md` for the architecture and the details of owly's behaviour.
+`extension/owly-gnome@audazschoen.github.io/parsers.js` turns owly's terminal output into events. It's checked against real captures in `tests/fixtures/`. To record new ones, run `owly radio up` and then `tools/capture.sh`. See `CLAUDE.md` for the architecture and the details of owly's behaviour.
 
 ## License
 

@@ -1,6 +1,6 @@
 // Run: gjs -m tests/parsers.test.js
 import GLib from 'gi://GLib';
-import {ReceiveParser, ChunkDecoder, parseBrowse, isExclusiveMode} from '../extension/owly@fidora/parsers.js';
+import {ReceiveParser, ChunkDecoder, parseBrowse, isExclusiveMode} from '../extension/owly-gnome@audazschoen.github.io/parsers.js';
 
 let failed = 0;
 function eq(actual, expected, what) {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.owly" path="/org/gnome/shell/extensions/owly/">
+  <schema id="org.gnome.shell.extensions.owly-gnome" path="/org/gnome/shell/extensions/owly-gnome/">
     <key name="download-dir" type="s">
       <default>''</default>
       <summary>Where received files go</summary>

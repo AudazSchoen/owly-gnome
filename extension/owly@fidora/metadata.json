@@ -1,8 +1,0 @@
-{
-  "uuid": "owly@fidora",
-  "name": "Owly AirDrop",
-  "description": "Receive and send files with iPhones and Macs over AirDrop, using owly.",
-  "shell-version": ["50"],
-  "settings-schema": "org.gnome.shell.extensions.owly",
-  "url": "https://github.com/AudazSchoen/owly-gnome"
-}

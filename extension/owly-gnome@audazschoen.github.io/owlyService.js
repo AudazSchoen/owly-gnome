@@ -26,9 +26,9 @@ const Radio1Iface = `
 </node>`;
 const Radio1Proxy = Gio.DBusProxy.makeProxyWrapper(Radio1Iface);
 
-const OwlyUIIface = `
+const OwlyGnomeIface = `
 <node>
-  <interface name="org.fidora.OwlyUI">
+  <interface name="io.github.audazschoen.OwlyGnome">
     <method name="SendFiles"><arg type="as" name="uris" direction="in"/></method>
   </interface>
 </node>`;
@@ -359,7 +359,7 @@ export class OwlyService extends EventEmitter {
     // --- session D-Bus for the Nautilus plugin ---------------------------------
 
     _exportDBus() {
-        this._dbusImpl = Gio.DBusExportedObject.wrapJSObject(OwlyUIIface, {
+        this._dbusImpl = Gio.DBusExportedObject.wrapJSObject(OwlyGnomeIface, {
             SendFiles: uris => {
                 const paths = uris.map(u => (u.includes('://') ? Gio.File.new_for_uri(u) : Gio.File.new_for_path(u)).get_path())
                     .filter(p => p);
@@ -367,8 +367,8 @@ export class OwlyService extends EventEmitter {
                     this.onSendFiles?.(paths);
             },
         });
-        this._dbusImpl.export(Gio.DBus.session, '/org/fidora/OwlyUI');
-        this._nameId = Gio.bus_own_name_on_connection(Gio.DBus.session, 'org.fidora.OwlyUI',
+        this._dbusImpl.export(Gio.DBus.session, '/io/github/audazschoen/OwlyGnome');
+        this._nameId = Gio.bus_own_name_on_connection(Gio.DBus.session, 'io.github.audazschoen.OwlyGnome',
             Gio.BusNameOwnerFlags.NONE, null, null);
     }
 
