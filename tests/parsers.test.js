@@ -1,5 +1,6 @@
 // Run: gjs -m tests/parsers.test.js
-import {ReceiveParser, parseBrowse, isExclusiveMode} from '../extension/owly@fidora/parsers.js';
+import GLib from 'gi://GLib';
+import {ReceiveParser, ChunkDecoder, parseBrowse, isExclusiveMode} from '../extension/owly@fidora/parsers.js';
 
 let failed = 0;
 function eq(actual, expected, what) {
@@ -35,10 +36,22 @@ function eq(actual, expected, what) {
     eq(p.feed('the request was withdrawn\n'), [{type: 'withdrawn', text: 'the request was withdrawn'}], 'withdrawn line');
 }
 
-// Browse output.
-eq(parseBrowse("Browsing for 10 s...\nJane's iPhone\t1a2b3c\nMac  aa:bb:cc\n\nJane's iPhone\n"),
-    ["Jane's iPhone", 'Mac'], 'browse names, deduped, noise dropped');
+// Browse output: real capture from owly 0.4.3 (run from the repo root), plus a duplicate.
+{
+    const real = new TextDecoder().decode(GLib.file_get_contents('tests/fixtures/browse.stdout')[1]);
+    eq(parseBrowse(real), ['Jane’s iPhone'], 'browse fixture');
+    eq(parseBrowse(`${real}${real}trying AWDL peer 02:00:00:00:00:01\n`), ['Jane’s iPhone'], 'browse deduped, noise dropped');
+}
 eq(parseBrowse(''), [], 'browse empty');
+
+// A 3-byte ’ split across chunks decodes once, intact.
+{
+    const bytes = new TextEncoder().encode('Jane’s accept? [y/N] ');
+    const d = new ChunkDecoder();
+    eq(d.decode(bytes.subarray(0, 6)) + d.decode(bytes.subarray(6, 7)) + d.decode(bytes.subarray(7)),
+        'Jane’s accept? [y/N] ', 'utf-8 split across chunks');
+    eq(new ChunkDecoder().decode(new TextEncoder().encode('a😀')), 'a😀', 'complete 4-byte char not held back');
+}
 
 // Doctor output from this machine.
 eq(isExclusiveMode('station   wlo1 (iwlwifi)\nmode      exclusive, channel 6\n'), true, 'exclusive');

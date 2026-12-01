@@ -8,7 +8,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import {EventEmitter} from 'resource:///org/gnome/shell/misc/signals.js';
 
-import {ReceiveParser, parseBrowse, isExclusiveMode} from './parsers.js';
+import {ReceiveParser, ChunkDecoder, parseBrowse, isExclusiveMode} from './parsers.js';
 
 const OWLY = 'owly';
 const SIGINT = 2;
@@ -381,7 +381,7 @@ export class OwlyService extends EventEmitter {
 // --- subprocess helpers --------------------------------------------------------
 
 function readChunks(stream, cancellable, onText) {
-    const textDecoder = new TextDecoder();
+    const textDecoder = new ChunkDecoder();
     const next = () => stream.read_bytes_async(4096, GLib.PRIORITY_DEFAULT, cancellable, (s, res) => {
         let bytes;
         try {
@@ -391,7 +391,7 @@ function readChunks(stream, cancellable, onText) {
         }
         if (bytes.get_size() === 0)
             return;
-        onText(textDecoder.decode(bytes.toArray(), {stream: true}));
+        onText(textDecoder.decode(bytes.toArray()));
         next();
     });
     next();
@@ -400,7 +400,7 @@ function readChunks(stream, cancellable, onText) {
 function readAll(stream, cancellable) {
     return new Promise(resolve => {
         let text = '';
-        const textDecoder = new TextDecoder();
+        const textDecoder = new ChunkDecoder();
         const next = () => stream.read_bytes_async(4096, GLib.PRIORITY_DEFAULT, cancellable, (s, res) => {
             let bytes;
             try {
@@ -413,7 +413,7 @@ function readAll(stream, cancellable) {
                 resolve(text);
                 return;
             }
-            text += textDecoder.decode(bytes.toArray(), {stream: true});
+            text += textDecoder.decode(bytes.toArray());
             next();
         });
         next();

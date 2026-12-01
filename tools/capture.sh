@@ -11,6 +11,6 @@ owly browse --seconds 10 >"$out/browse.stdout" 2>"$out/browse.stderr" || true
 cat "$out/browse.stdout"
 
 echo "== receive: send one photo from the phone and answer the prompt (y), then a second one (n), then Ctrl-C"
-# script(1) keeps owly on a tty-like stream while logging everything, prompts included
-script -q -c "owly receive --dir /tmp" "$out/receive.typescript"
-echo "saved to $out"
+echo "   output goes to $out/receive.log"
+# stdout piped like the extension runs it; stdin stays on the terminal so you can answer y/n
+owly receive --dir /tmp 2>&1 | tee "$out/receive.log"

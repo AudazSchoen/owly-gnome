@@ -1,7 +1,7 @@
 // Pure parsers for owly's CLI output. No Shell imports, so tests run under plain `gjs -m`.
 //
-// shortcut: these are written against strings found in owly 0.4.3's binary, not captured
-// sessions; replace the heuristics once tests/fixtures/ holds real output (tools/capture.sh).
+// shortcut: ReceiveParser is written against strings found in owly 0.4.3's binary, not a
+// captured session; replace its heuristics once tests/fixtures/receive.log exists (tools/capture.sh).
 
 const PROMPT_END_RE = /accept\?\s*\[y\/N\]\s*$/i;
 const PROMPT_MID_RE = /accept\?\s*\[y\/N\]\s*/i;
@@ -61,16 +61,37 @@ export class ReceiveParser {
     }
 }
 
-const BROWSE_NOISE_RE = /^(browsing|looking|searching|scanning|sending|no receivers?|found \d+|waiting)\b|(\.\.\.|…)$/i;
+// GJS's TextDecoder has no {stream: true}, so hold back a UTF-8 sequence split across chunks.
+export class ChunkDecoder {
+    constructor() {
+        this._decoder = new TextDecoder();
+        this._rest = new Uint8Array(0);
+    }
 
-// Receiver names from `owly browse` stdout: the first column of each non-status line.
+    decode(chunk) {
+        const bytes = new Uint8Array(this._rest.length + chunk.length);
+        bytes.set(this._rest);
+        bytes.set(chunk, this._rest.length);
+        let cut = bytes.length;
+        // Walk back over continuation bytes to the lead byte of the last sequence.
+        for (let i = bytes.length - 1; i >= Math.max(0, bytes.length - 4); i--) {
+            if ((bytes[i] & 0xc0) === 0x80)
+                continue;
+            const need = bytes[i] >= 0xf0 ? 4 : bytes[i] >= 0xe0 ? 3 : bytes[i] >= 0xc0 ? 2 : 1;
+            if (bytes.length - i < need)
+                cut = i;
+            break;
+        }
+        this._rest = bytes.slice(cut);
+        return this._decoder.decode(bytes.subarray(0, cut));
+    }
+}
+
+// Receiver names from `owly browse` stdout, one per line: <service id>   "<name>" ([<addr>]:<port>)
 export function parseBrowse(stdout) {
     const names = [];
-    for (const raw of stdout.split('\n')) {
-        const line = raw.trim();
-        if (!line || BROWSE_NOISE_RE.test(line))
-            continue;
-        const name = line.split(/\t| {2,}/)[0].trim();
+    for (const line of stdout.split('\n')) {
+        const name = line.match(/^\s*\S+\s+"(.+)"/)?.[1];
         if (name && !names.includes(name))
             names.push(name);
     }
