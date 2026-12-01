@@ -1,0 +1,12 @@
+announcing 64 times 16 ms apart, every 3 s, as the radio asks
+receiving as "fedora" (a33e41bbffd2) on [fe80::2]:8771, flags 0x89
+[2m2026-12-01T10:29:47.007712Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m <- "POST /Discover HTTP/1.1" [3mpeer[0m[2m=[0m[fe80::1%38]:64594
+[2m2026-12-01T10:29:47.007740Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m -> "HTTP/1.1 200 OK" [3mpeer[0m[2m=[0m[fe80::1%38]:64594
+seen by [fe80::1%38]:64594
+[2m2026-12-01T10:29:53.328877Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m <- "POST /Ask HTTP/1.1" [3mpeer[0m[2m=[0m[fe80::1%38]:64595
+[2m2026-12-01T10:29:54.576781Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m -> "HTTP/1.1 400 Bad Request" [3mpeer[0m[2m=[0m[fe80::1%38]:64595
+[2m2026-12-01T10:29:54.607588Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m <- end of stream [3mpeer[0m[2m=[0m[fe80::1%38]:64595
+[2m2026-12-01T10:30:17.905552Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m connection ended: Connection reset by peer (os error 104) [3mpeer[0m[2m=[0m[fe80::1%38]:64594
+[2m2026-12-01T10:30:26.344715Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m <- "POST /Ask HTTP/1.1" [3mpeer[0m[2m=[0m[fe80::1%38]:64596
+[2m2026-12-01T10:30:27.416243Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m -> "HTTP/1.1 400 Bad Request" [3mpeer[0m[2m=[0m[fe80::1%38]:64596
+[2m2026-12-01T10:30:27.464182Z[0m [34mDEBUG[0m [2mowly_airdrop::driver::receiver[0m[2m:[0m <- end of stream [3mpeer[0m[2m=[0m[fe80::1%38]:64596
