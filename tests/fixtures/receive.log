@@ -1,0 +1,9 @@
+announcing 64 times 16 ms apart, every 3 s, as the radio asks
+receiving as "fedora" (b2ce3846b006) on [fe80::2]:8771, flags 0x89
+seen by [fe80::1%23]:62967
+"Jane’s iPhone" ("iPhone") wants to send:
+  "IMG_1472.jpg" public.jpeg 4206572 bytes
+accept? [y/N] /tmp/IMG_1472.jpg
+"Jane’s iPhone" ("iPhone") wants to send:
+  "IMG_1472.jpg" public.jpeg 4206572 bytes
+accept? [y/N] 
