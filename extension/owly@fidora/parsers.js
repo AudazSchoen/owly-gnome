@@ -1,11 +1,13 @@
 // Pure parsers for owly's CLI output. No Shell imports, so tests run under plain `gjs -m`.
 //
 // Checked against real owly 0.4.3 output in tests/fixtures/ (tools/capture.sh).
-// shortcut: the "withdrawn" line is still a string from the binary, never captured.
+// The "withdrawn" and "timed out" lines come from owly's source (crates/owly-cli/src/airdrop.rs),
+// not a capture. owly answers the prompt or waits 15 s before printing anything else.
 
 const PROMPT_END_RE = /accept\?\s*\[y\/N\]\s*$/i;
 const PROMPT_MID_RE = /accept\?\s*\[y\/N\]\s*/i;
 const WITHDRAWN_RE = /request was withdrawn/i;
+const TIMED_OUT_RE = /^timed out$/; // no answer within 15 s: owly dropped the request
 const RECEIVED_RE = /^\//; // owly prints each saved file's absolute path
 const REQUEST_START_RE = /wants to send:?$/; // `"<name>" ("<model>") wants to send:`
 const CONTEXT_LINES = 4;
@@ -38,6 +40,8 @@ export class ReceiveParser {
                 continue;
             if (WITHDRAWN_RE.test(line))
                 events.push({type: 'withdrawn', text: line});
+            else if (TIMED_OUT_RE.test(line))
+                events.push({type: 'timed-out', text: line});
             else if (RECEIVED_RE.test(line))
                 events.push({type: 'received', text: line});
             else
@@ -45,7 +49,8 @@ export class ReceiveParser {
             if (REQUEST_START_RE.test(line))
                 this._recent = []; // drop the startup lines ("receiving as …", "seen by …")
             this._recent.push(line);
-            if (this._recent.length > CONTEXT_LINES)
+            // A request keeps all its lines (sender + every file); other context is capped.
+            if (this._recent.length > CONTEXT_LINES && !REQUEST_START_RE.test(this._recent[0]))
                 this._recent.shift();
         }
 

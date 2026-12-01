@@ -2,6 +2,7 @@
 //   'changed'                      radio/receive state changed (read the getters)
 //   'request'  (id, text)          an incoming AirDrop request waits for respond(id, accept)
 //   'request-gone' (id)            that request was withdrawn or answered elsewhere
+//   'withdrawn'                    the sender cancelled, or a request went unanswered
 //   'received' (text)              a transfer finished
 //   'error'    (title, body)
 import Gio from 'gi://Gio';
@@ -251,6 +252,9 @@ export class OwlyService extends EventEmitter {
                     this.emit('request', this._pending, ev.text);
                 } else if (ev.type === 'withdrawn') {
                     this._dropPending();
+                    this.emit('withdrawn');
+                } else if (ev.type === 'timed-out') {
+                    this._dropPending(); // so a late Accept can't answer the next request
                 } else if (ev.type === 'received') {
                     this.emit('received', ev.text);
                 }

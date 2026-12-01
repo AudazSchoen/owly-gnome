@@ -32,6 +32,17 @@ function eq(actual, expected, what) {
         [{type: 'prompt', text: 'x'}, {type: 'withdrawn', text: 'the request was withdrawn'}],
         'prompt then withdrawn on the same line');
     eq(p.feed('the request was withdrawn\n'), [{type: 'withdrawn', text: 'the request was withdrawn'}], 'withdrawn line');
+    // owly 0.4.3 on no answer: eprintln!("\ntimed out") after the prompt, then usually withdrawn.
+    eq(p.feed('x accept? [y/N] \ntimed out\nthe request was withdrawn\n').map(e => e.type),
+        ['prompt', 'timed-out', 'withdrawn'], 'prompt timed out');
+}
+
+// Five files, as owly's source prints them: the sender line survives the context cap.
+{
+    const files = [1, 2, 3, 4, 5].map(n => `  "IMG_${n}.HEIC" public.heic ${n}00 bytes`);
+    const ev = new ReceiveParser().feed(`seen by [fe80::1%23]:5\n"Jane’s iPhone" ("iPhone") wants to send:\n${files.join('\n')}\naccept? [y/N] `);
+    eq(ev.at(-1), {type: 'prompt', text: ['"Jane’s iPhone" ("iPhone") wants to send:', ...files.map(f => f.trim())].join('\n')},
+        'many files keep the sender');
 }
 
 // Real receive capture (one accepted, one declined), fed in 7-byte chunks like a pipe.

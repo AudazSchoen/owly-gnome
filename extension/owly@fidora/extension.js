@@ -19,6 +19,8 @@ export default class OwlyExtension extends Extension {
             this._requests.get(id)?.destroy();
             this._requests.delete(id);
         });
+        this._service.connect('withdrawn', () => this._notify('AirDrop request cancelled',
+            'The sender withdrew it, or it wasn’t answered within 15 seconds.'));
         this._service.connect('received', (_s, text) => this._notify('Received via AirDrop', text, n =>
             n.addAction('Open folder', () => this._openDownloads())));
         this._service.connect('error', (_s, title, body) => this._notify(title, body));
