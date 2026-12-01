@@ -31,9 +31,21 @@ function eq(actual, expected, what) {
     eq(p.feed('x accept? [y/N] the request was withdrawn\n'),
         [{type: 'prompt', text: 'x'}, {type: 'withdrawn', text: 'the request was withdrawn'}],
         'prompt then withdrawn on the same line');
-    eq(p.feed('received photo.jpg into /home/u/Downloads\n'),
-        [{type: 'received', text: 'received photo.jpg into /home/u/Downloads'}], 'received line');
     eq(p.feed('the request was withdrawn\n'), [{type: 'withdrawn', text: 'the request was withdrawn'}], 'withdrawn line');
+}
+
+// Real receive capture (one accepted, one declined), fed in 7-byte chunks like a pipe.
+{
+    const log = GLib.file_get_contents('tests/fixtures/receive.log')[1];
+    const p = new ReceiveParser(), d = new ChunkDecoder(), ev = [];
+    for (let i = 0; i < log.length; i += 7)
+        ev.push(...p.feed(d.decode(log.subarray(i, i + 7))));
+    const request = '"Jane’s iPhone" ("iPhone") wants to send:\n"IMG_1472.jpg" public.jpeg 4206572 bytes';
+    eq(ev.filter(e => e.type !== 'line'), [
+        {type: 'prompt', text: request},
+        {type: 'received', text: '/tmp/IMG_1472.jpg'},
+        {type: 'prompt', text: request},
+    ], 'receive fixture');
 }
 
 // Browse output: real capture from owly 0.4.3 (run from the repo root), plus a duplicate.

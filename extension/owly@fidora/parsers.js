@@ -1,12 +1,13 @@
 // Pure parsers for owly's CLI output. No Shell imports, so tests run under plain `gjs -m`.
 //
-// shortcut: ReceiveParser is written against strings found in owly 0.4.3's binary, not a
-// captured session; replace its heuristics once tests/fixtures/receive.log exists (tools/capture.sh).
+// Checked against real owly 0.4.3 output in tests/fixtures/ (tools/capture.sh).
+// shortcut: the "withdrawn" line is still a string from the binary, never captured.
 
 const PROMPT_END_RE = /accept\?\s*\[y\/N\]\s*$/i;
 const PROMPT_MID_RE = /accept\?\s*\[y\/N\]\s*/i;
 const WITHDRAWN_RE = /request was withdrawn/i;
-const RECEIVED_RE = /\b(received|saved)\b/i;
+const RECEIVED_RE = /^\//; // owly prints each saved file's absolute path
+const REQUEST_START_RE = /wants to send:?$/; // `"<name>" ("<model>") wants to send:`
 const CONTEXT_LINES = 4;
 
 // Turns the merged stdout/stderr of `owly receive` into events.
@@ -41,6 +42,8 @@ export class ReceiveParser {
                 events.push({type: 'received', text: line});
             else
                 events.push({type: 'line', text: line});
+            if (REQUEST_START_RE.test(line))
+                this._recent = []; // drop the startup lines ("receiving as …", "seen by …")
             this._recent.push(line);
             if (this._recent.length > CONTEXT_LINES)
                 this._recent.shift();
