@@ -9,7 +9,7 @@ AirDrop for GNOME: a GNOME Shell extension that puts a UI on [owly](https://gith
 
 ## Requirements
 
-- GNOME Shell 50 (developed on Fedora 44, Wayland). Other versions aren't declared in `metadata.json` and are untested.
+- GNOME Shell 50 or 51 (developed on Fedora 44 and 45, Wayland). Other versions aren't declared in `metadata.json` and are untested.
 - [owly](https://github.com/t4t5/owly) 0.4.3 or newer with its `owlyd` system service, and a Wi-Fi card owly supports (see owly's hardware list).
 - `zenity`, for the file picker when sending from the menu.
 - Optional: `nautilus-python`, for the Files menu entry.
@@ -51,7 +51,7 @@ The AirDrop toggle appears in Quick Settings.
 sudo dnf install nautilus-python
 mkdir -p ~/.local/share/nautilus-python/extensions
 curl -L -o ~/.local/share/nautilus-python/extensions/owly-send.py \
-  https://raw.githubusercontent.com/AudazSchoen/owly-gnome/v0.1.1/nautilus/owly-send.py
+  https://raw.githubusercontent.com/AudazSchoen/owly-gnome/v0.1.2/nautilus/owly-send.py
 nautilus -q   # restart Files so it loads the entry
 ```
 

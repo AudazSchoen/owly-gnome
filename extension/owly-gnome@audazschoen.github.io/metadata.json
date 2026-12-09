@@ -2,8 +2,8 @@
   "uuid": "owly-gnome@audazschoen.github.io",
   "name": "Owly AirDrop",
   "description": "Receive and send files with Apple devices over AirDrop, using owly. Requires owly and its owlyd service, installed separately: https://github.com/t4t5/owly",
-  "version-name": "0.1.1",
-  "shell-version": ["50"],
+  "version-name": "0.1.2",
+  "shell-version": ["50", "51"],
   "settings-schema": "org.gnome.shell.extensions.owly-gnome",
   "url": "https://github.com/AudazSchoen/owly-gnome"
 }

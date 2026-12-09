@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-GNOME Shell 50 extension (GJS, ESM) that puts a UI on [owly](https://github.com/t4t5/owly), the AirDrop-for-Linux CLI, plus a nautilus-python "Send via AirDrop…" menu entry. Target: Fedora 44, Wayland.
+GNOME Shell 50–51 extension (GJS, ESM) that puts a UI on [owly](https://github.com/t4t5/owly), the AirDrop-for-Linux CLI, plus a nautilus-python "Send via AirDrop…" menu entry. Target: Fedora 44 (Shell 50) and 45 (Shell 51), Wayland.
 
 ## Commands
 
