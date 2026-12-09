@@ -10,7 +10,7 @@ AirDrop for GNOME: a GNOME Shell extension that puts a UI on [owly](https://gith
 ## Requirements
 
 - GNOME Shell 50 (developed on Fedora 44, Wayland). Other versions aren't declared in `metadata.json` and are untested.
-- [owly](https://github.com/t4t5/owly) 0.4.3 with its `owlyd` system service, and a Wi-Fi card owly supports (see owly's hardware list).
+- [owly](https://github.com/t4t5/owly) 0.4.3 or newer with its `owlyd` system service, and a Wi-Fi card owly supports (see owly's hardware list).
 - `zenity`, for the file picker when sending from the menu.
 - Optional: `nautilus-python`, for the Files menu entry.
 
@@ -18,7 +18,7 @@ AirDrop for GNOME: a GNOME Shell extension that puts a UI on [owly](https://gith
 
 ### 1. Install owly
 
-Install [owly](https://github.com/t4t5/owly) 0.4.3 and its `owlyd` service by following its README. Run `owly doctor` to check that your Wi-Fi card is supported.
+Install [owly](https://github.com/t4t5/owly) (0.4.3 or newer) and its `owlyd` service by following its README. Run `owly doctor` to check that your Wi-Fi card is supported.
 
 ### 2. Install the extension
 
@@ -51,7 +51,7 @@ The AirDrop toggle appears in Quick Settings.
 sudo dnf install nautilus-python
 mkdir -p ~/.local/share/nautilus-python/extensions
 curl -L -o ~/.local/share/nautilus-python/extensions/owly-send.py \
-  https://raw.githubusercontent.com/AudazSchoen/owly-gnome/v0.1.0/nautilus/owly-send.py
+  https://raw.githubusercontent.com/AudazSchoen/owly-gnome/v0.1.1/nautilus/owly-send.py
 nautilus -q   # restart Files so it loads the entry
 ```
 
@@ -68,8 +68,7 @@ To update, install a newer release the same way (`--force` replaces the old vers
 ## Known issues
 
 - **Wi-Fi may drop while AirDrop is on.** On many cards (Intel included) owly runs in exclusive mode, which takes over the Wi-Fi card. That's why the extension never turns the radio on by itself, and why receiving switches off automatically.
-- **Sharing several photos at once from an Apple device fails.** owly 0.4.3 rejects the request (`400 Bad Request`) before anything is shown, so you can't accept it. This is an owly bug. Send photos one at a time.
-- **The Apple device can stop seeing the computer**, especially after a failed multi-photo share. Restart the Apple device (owly's README lists this too).
+- **The Apple device can stop seeing the computer.** Restart the Apple device (owly's README lists this too).
 - **"Request cancelled" shows up late.** owly waits up to 15 s for your answer before it reports that the sender cancelled.
 - **Firewall:** receiving needs TCP 8771 open on `awdl0`. Fedora Workstation's default firewall zone already allows it. Stricter zones, or firewalls on other distros, need the port opened.
 
